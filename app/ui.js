@@ -88,6 +88,7 @@ export function shell(active, month, content) {
     ['bills', 'Bills & due dates', '#/bills'],
     ['goals', 'Savings goals', '#/goals'],
     ['reports', 'Reports', '#/reports'],
+    ['guide', 'Budget guide', '#/guide'],
     ['settings', 'Settings', '#/settings'],
   ];
   const nav = links

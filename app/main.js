@@ -11,6 +11,7 @@ import { bills } from './views/bills.js';
 import { goals } from './views/goals.js';
 import { reports } from './views/reports.js';
 import { settings } from './views/settings.js';
+import { guide } from './views/guide.js';
 
 const routes = {
   dashboard,
@@ -20,6 +21,7 @@ const routes = {
   goals,
   reports,
   settings,
+  guide,
 };
 
 function parseHash() {
@@ -145,6 +147,18 @@ function wire(root, page) {
       addGoal({ name: d.name.trim(), target: Number(d.target), saved: Number(d.saved) || 0, monthly: Number(d.monthly) || 0 });
       render();
     });
+  }
+
+  if (page === 'guide') {
+    const recompute = () => {
+      const amounts = [...root.querySelectorAll('.sink-amount')].map((i) => Math.max(0, Number(i.value) || 0));
+      const year = amounts.reduce((a, b) => a + b, 0);
+      const el = root.querySelector('#sink-total');
+      const yel = root.querySelector('#sink-year');
+      if (el) el.textContent = money(Math.round((year / 12) * 100) / 100);
+      if (yel) yel.textContent = money(year);
+    };
+    root.querySelectorAll('.sink-amount').forEach((i) => i.addEventListener('input', recompute));
   }
 
   if (page === 'settings') {
